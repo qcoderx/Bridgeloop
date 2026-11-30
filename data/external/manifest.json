@@ -1,0 +1,108 @@
+{
+  "fetched": "2026-11-30",
+  "provider": "World Bank Open Data (WDI / EdStats)",
+  "licence": "CC BY 4.0",
+  "indicators": {
+    "wb_progression": {
+      "code": "SE.SEC.PROG.ZS",
+      "label": "Progression to secondary school (%)",
+      "observations": 3413,
+      "url": "https://data.worldbank.org/indicator/SE.SEC.PROG.ZS"
+    },
+    "wb_progression_f": {
+      "code": "SE.SEC.PROG.FE.ZS",
+      "label": "Progression to secondary school, female (%)",
+      "observations": 3158,
+      "url": "https://data.worldbank.org/indicator/SE.SEC.PROG.FE.ZS"
+    },
+    "wb_progression_m": {
+      "code": "SE.SEC.PROG.MA.ZS",
+      "label": "Progression to secondary school, male (%)",
+      "observations": 3159,
+      "url": "https://data.worldbank.org/indicator/SE.SEC.PROG.MA.ZS"
+    },
+    "wb_primary_completion": {
+      "code": "SE.PRM.CMPT.ZS",
+      "label": "Primary completion rate (% of relevant age group)",
+      "observations": 5201,
+      "url": "https://data.worldbank.org/indicator/SE.PRM.CMPT.ZS"
+    },
+    "wb_primary_completion_f": {
+      "code": "SE.PRM.CMPT.FE.ZS",
+      "label": "Primary completion rate, female (%)",
+      "observations": 5001,
+      "url": "https://data.worldbank.org/indicator/SE.PRM.CMPT.FE.ZS"
+    },
+    "wb_primary_completion_m": {
+      "code": "SE.PRM.CMPT.MA.ZS",
+      "label": "Primary completion rate, male (%)",
+      "observations": 5001,
+      "url": "https://data.worldbank.org/indicator/SE.PRM.CMPT.MA.ZS"
+    },
+    "wb_lower_sec_completion": {
+      "code": "SE.SEC.CMPT.LO.ZS",
+      "label": "Lower secondary completion rate (%)",
+      "observations": 4668,
+      "url": "https://data.worldbank.org/indicator/SE.SEC.CMPT.LO.ZS"
+    },
+    "wb_oos_primary_rate": {
+      "code": "SE.PRM.UNER.ZS",
+      "label": "Children out of school (% of primary school age)",
+      "observations": 3784,
+      "url": "https://data.worldbank.org/indicator/SE.PRM.UNER.ZS"
+    },
+    "wb_oos_lowersec_rate": {
+      "code": "SE.SEC.UNER.LO.ZS",
+      "label": "Adolescents out of school (% of lower secondary school age)",
+      "observations": 2990,
+      "url": "https://data.worldbank.org/indicator/SE.SEC.UNER.LO.ZS"
+    },
+    "wb_ptr_primary": {
+      "code": "SE.PRM.ENRL.TC.ZS",
+      "label": "Pupil-teacher ratio, primary",
+      "observations": 4900,
+      "url": "https://data.worldbank.org/indicator/SE.PRM.ENRL.TC.ZS"
+    },
+    "wb_ptr_secondary": {
+      "code": "SE.SEC.ENRL.TC.ZS",
+      "label": "Pupil-teacher ratio, secondary",
+      "observations": 3859,
+      "url": "https://data.worldbank.org/indicator/SE.SEC.ENRL.TC.ZS"
+    },
+    "wb_edu_spend_gdp": {
+      "code": "SE.XPD.TOTL.GD.ZS",
+      "label": "Government expenditure on education (% of GDP)",
+      "observations": 5075,
+      "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS"
+    },
+    "wb_learning_poverty": {
+      "code": "SE.LPV.PRIM",
+      "label": "Learning poverty (% of 10-year-olds unable to read)",
+      "observations": 374,
+      "url": "https://data.worldbank.org/indicator/SE.LPV.PRIM"
+    },
+    "wb_gdp_pc_ppp": {
+      "code": "NY.GDP.PCAP.PP.KD",
+      "label": "GDP per capita, PPP (constant 2021 intl $)",
+      "observations": 8332,
+      "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD"
+    },
+    "wb_pop_0_14": {
+      "code": "SP.POP.0014.TO",
+      "label": "Population ages 0-14, total",
+      "observations": 9135,
+      "url": "https://data.worldbank.org/indicator/SP.POP.0014.TO"
+    }
+  },
+  "files": [
+    {
+      "file": "wb_countries.json",
+      "rows": 217,
+      "url": "https://api.worldbank.org/v2/country"
+    },
+    {
+      "file": "wb_indicators.json",
+      "rows": 68050
+    }
+  ]
+}
