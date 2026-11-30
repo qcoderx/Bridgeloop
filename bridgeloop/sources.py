@@ -60,5 +60,8 @@ def load_wb() -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     wide = long.pivot_table(index=["iso3", "year"], columns="key", values="value").reset_index()
     wide.columns.name = None
     meta = pd.DataFrame(json.loads((config.EXTERNAL / "wb_countries.json").read_text()))
+    # the World Bank API returns some region names with trailing spaces
+    for col in ("name", "region", "income"):
+        meta[col] = meta[col].str.strip()
     manifest = json.loads((config.EXTERNAL / "manifest.json").read_text())
     return wide, meta, manifest

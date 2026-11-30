@@ -25,6 +25,7 @@ import warnings
 
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, RegressorMixin
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.inspection import permutation_importance
 
@@ -104,12 +105,35 @@ def feature_cols() -> list:
     return ["y0", "slope", "headroom", "h", "origin", "region"] + STATE_COLS + ASOF_COLS
 
 
-def _fit(X: pd.DataFrame, y: pd.Series, q: float) -> HistGradientBoostingRegressor:
-    cat = [c == "region" for c in X.columns]
-    m = HistGradientBoostingRegressor(loss="quantile", quantile=q, categorical_features=cat,
-                                      random_state=config.SEED, **config.FORECAST["gbm"])
-    m.fit(X, y)
-    return m
+class _QuantileGBM(RegressorMixin, BaseEstimator):
+    """HistGradientBoosting quantile model that ignores columns with no observed
+    values in its training window.
+
+    Some covariates only exist in recent years (e.g. `some_formal_edu` is 2015/2020
+    only, `lays` starts ~2010), so they are entirely empty in the out-of-time
+    backtest windows. scikit-learn >= 1.6 refuses to bin an all-NaN column, and the
+    column carries no information there anyway, so it is dropped for that fit and
+    the same subset is used at predict time."""
+
+    def __init__(self, quantile: float = 0.5):
+        self.quantile = quantile
+
+    def fit(self, X: pd.DataFrame, y):
+        self.columns_ = [c for c in X.columns if X[c].notna().any()]
+        self.dropped_ = [c for c in X.columns if c not in self.columns_]
+        cat = [c == "region" for c in self.columns_]
+        self.model_ = HistGradientBoostingRegressor(loss="quantile", quantile=self.quantile,
+                                                    categorical_features=cat, random_state=config.SEED,
+                                                    **config.FORECAST["gbm"])
+        self.model_.fit(X[self.columns_], y)
+        return self
+
+    def predict(self, X: pd.DataFrame) -> np.ndarray:
+        return self.model_.predict(X[self.columns_])
+
+
+def _fit(X: pd.DataFrame, y: pd.Series, q: float) -> _QuantileGBM:
+    return _QuantileGBM(quantile=q).fit(X, y)
 
 
 def _predict(models: dict, X: pd.DataFrame, y0: np.ndarray) -> dict:

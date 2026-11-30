@@ -1,3 +1,5 @@
-numpy>=1.24
-pandas>=2.0
-scikit-learn>=1.3
+# Tested versions. scikit-learn >= 1.6 rejects all-NaN feature columns;
+# forecast._QuantileGBM handles that, so newer versions are fine too.
+numpy>=1.24,<3
+pandas>=2.0,<4
+scikit-learn>=1.3,<2

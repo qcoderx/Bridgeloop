@@ -62,7 +62,7 @@ def main() -> int:
     meta = get(f"{BASE}/country?format=json&per_page=400")
     rows = [
         {
-            "iso3": c["id"], "name": c["name"], "region": c["region"]["value"],
+            "iso3": c["id"], "name": c["name"], "region": c["region"]["value"].strip(),
             "income": c["incomeLevel"]["value"], "capital": c["capitalCity"],
             "lat": float(c["latitude"]) if c["latitude"] else None,
             "lon": float(c["longitude"]) if c["longitude"] else None,
