@@ -1,0 +1,41 @@
+{
+  "updated": "2026-11-30",
+  "sources": {
+    "emis_asc_2024": {
+      "title": "Annual School Census 2024 (school year 2024/2025)",
+      "publisher": "Federal Ministry of Education, Digital Nigeria Education Management Information System (DNEMIS)",
+      "url": "https://emis.education.gov.ng/portal/",
+      "retrieved": "2026-11-30",
+      "raw_file": "data/nigeria/raw/emis_asc_2024_bundle.json",
+      "how_collected": "The portal serves each table as a pre-built Apache Arrow file. We saved every Arrow file loaded by the national page and the 37 state pages (base64, unchanged). scripts/build_nigeria_emis.py decodes them and matches each table to its state, ownership and level by exact totals.",
+      "processed_files": [
+        "data/nigeria/processed/emis_state.csv",
+        "data/nigeria/processed/emis_state_level_sex.csv",
+        "data/nigeria/processed/emis_lga.csv",
+        "data/nigeria/processed/emis_lga_level.csv"
+      ],
+      "checks": [
+        "Sum of the 37 states equals the national headline: 39,825,932 learners, 1,185,610 teachers, 725,778 classrooms.",
+        "Every per-level LGA table equals the national page's per-level figure for that state exactly."
+      ],
+      "caveats": [
+        "Only 53.7% of schools submitted nationally (124,066 of 230,844). Completeness varies by state, from 0.0% (Rivers) and 0.9% (Cross River) to over 95% (Sokoto, Jigawa, Zamfara). Every state row carries its completeness.",
+        "Rivers reported 1 school of 5,603 and has no learner figures.",
+        "The per-level LGA view reconciles with public schools (e.g. Kano JSS: 501,918 in the LGA view vs 500,874 public and 584,556 all schools). We treat it as public-school capacity.",
+        "Public + private can differ from the total by up to 0.2% of learners (Kano: 615).",
+        "The portal's ratios are its own; dividing learners by teachers or classrooms can differ slightly (Kano learner-classroom: portal 93.1, from counts 95.0). Counts derived from ratios are labelled *_implied.",
+        "Enrolment ratios compare learners at different levels in the same year. They are capacity signals, not cohort transition or dropout rates."
+      ],
+      "licence": "Public government statistics; cite the Federal Ministry of Education DNEMIS."
+    },
+    "ng_states_geoboundaries_adm1": {
+      "title": "Nigeria ADM1 (state) boundaries, simplified",
+      "publisher": "geoBoundaries (William & Mary geoLab), gbOpen release",
+      "url": "https://github.com/wmgeolab/geoBoundaries/tree/main/releaseData/gbOpen/NGA/ADM1",
+      "retrieved": "2026-11-30",
+      "raw_file": "data/nigeria/raw/ng_states_geoboundaries_adm1.geojson",
+      "notes": "Coordinates rounded to 3 decimals; properties reduced to state name (matching EMIS names, FCT for Abuja) and ISO 3166-2 code.",
+      "licence": "CC BY 4.0 (geoBoundaries gbOpen)"
+    }
+  }
+}
