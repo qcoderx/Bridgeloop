@@ -36,7 +36,7 @@ export function Transition() {
     <>
       <PageHead eyebrow="Illustrative district" title="Transition scenario"
         actions={<>
-          <Select label="Calibrate to country" value={calIso} onChange={setCalIso} style={{ maxWidth: 240 }}>
+          <Select label="Calibrate to" value={calIso} onChange={setCalIso} style={{ maxWidth: 300 }}>
             {calOptions.map((i) => <option key={i} value={i}>Calibrated to {calLabel(i)}</option>)}
           </Select>
           {scenarioDirty && <button className="btn" onClick={resetScenario}><Icon name="reset" size={15} />Reset scenario</button>}

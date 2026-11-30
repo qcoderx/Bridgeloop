@@ -6,8 +6,8 @@ import { run as runEngine } from "../model/engine";
 import { plan as planKits } from "../model/kits";
 import type { Assumptions, EngineResult, KitParams, KitPlan, TransitionParams, TransitionResult } from "../model/types";
 
-export type PageId = "overview" | "evidence" | "priority" | "forecast" | "transition" | "engine" | "kits" | "impact" | "method";
-export const PAGES: PageId[] = ["overview", "evidence", "priority", "forecast", "transition", "engine", "kits", "impact", "method"];
+export type PageId = "overview" | "evidence" | "priority" | "nigeria" | "forecast" | "transition" | "engine" | "kits" | "impact" | "method";
+export const PAGES: PageId[] = ["overview", "evidence", "priority", "nigeria", "forecast", "transition", "engine", "kits", "impact", "method"];
 
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 

@@ -5,6 +5,7 @@ import forecastRaw from "./data/forecast.json?raw";
 import districtRaw from "./data/district.json?raw";
 import metaRaw from "./data/meta.json?raw";
 import worldRaw from "./data/world.json?raw";
+import nigeriaRaw from "./data/nigeria.json?raw";
 import type {
   Assumptions, District, EngineResult, KitParams, KitPlan, TransitionParams, TransitionResult,
 } from "./model/types";
@@ -115,12 +116,66 @@ export interface Meta {
   log: string[];
 }
 
+export type NgLevel = "Primary" | "JSS";
+export interface NgState {
+  state: string; zone: string; completeness_pct: number; reliable: boolean;
+  schools_expected: number; schools_submitted: number;
+  learners: number | null; teachers: number | null; classrooms: number | null;
+  learner_teacher_public: number | null; learner_classroom_public: number | null;
+  primary_learners: number | null; jss_learners: number | null; sss_learners: number | null;
+  jss_per_100_primary: number | null;
+  female_share_primary: number | null; female_share_jss: number | null;
+  oos_primary: number; oos_primary_male: number; oos_primary_female: number;
+  oos_lowersec: number; oos_lowersec_male: number; oos_lowersec_female: number;
+  priority: { rank: number | null; rank_p5: number | null; rank_p95: number | null; composite: number | null;
+    status: "ranked" | "low reporting" | "data gap"; driver: string | null;
+    domains: Record<string, number | null>; indicator_scores: Record<string, number> };
+}
+export interface NgRedist {
+  state: string; level: NgLevel; lgas: number; learners: number; teachers: number; learner_teacher: number;
+  teacher_deficit: number; teacher_surplus: number; teachers_movable: number; teachers_to_hire: number;
+  move_share_of_deficit: number | null; lgas_in_deficit: number; classroom_deficit: number | null;
+  equalise_teachers_to_move: number; equalised_learner_teacher: number; spread_ratio: number | null;
+  worst_lga: string | null; worst_lga_learner_teacher: number | null;
+  best_lga: string | null; best_lga_learner_teacher: number | null;
+  completeness_pct: number; reliable: boolean;
+}
+export interface NgLga {
+  state: string; level: NgLevel; lga: string; lga_id: string; learners: number;
+  learner_teacher: number | null; learner_classroom: number | null; female_learners_pct: number | null;
+  teacher_gap: number; classroom_gap: number | null; role: "deficit" | "surplus";
+}
+export interface NigeriaBundle {
+  school_year: string; source: string; caveats: string[];
+  national: { learners: number; teachers: number; classrooms: number; schools_expected: number; schools_submitted: number };
+  states: NgState[];
+  priority: { weights: Record<string, number>; n_ranked: number; min_completeness: number;
+    domains: Record<string, { label: string; question: string; weight: number; indicators: { key: string; label: string; direction: number }[] }> };
+  redistribution: {
+    standards: { learners_per_teacher: number; learners_per_classroom: number }; scope: string;
+    national: Record<NgLevel, { states: number; teachers: number; teacher_deficit: number; teachers_movable: number;
+      teachers_to_hire: number; move_share_of_deficit: number | null; equalise_teachers_to_move: number; classroom_deficit: number }>;
+    states: NgRedist[]; lgas: NgLga[];
+  };
+  calibration: Record<string, Calibration>;
+  demo_state: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  geo: any;
+  has_mics: boolean;
+}
+
 export const GLOBAL: GlobalBundle = JSON.parse(globalRaw);
 export const FORECAST: ForecastBundle = JSON.parse(forecastRaw);
 export const DISTRICT: DistrictBundle = JSON.parse(districtRaw);
 export const META: Meta = JSON.parse(metaRaw);
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const WORLD: any = JSON.parse(worldRaw);
+export const NIGERIA: NigeriaBundle = JSON.parse(nigeriaRaw);
+// every reliable Nigerian state becomes a district calibration option ("NGA-Kano")
+for (const [st, cal] of Object.entries(NIGERIA.calibration)) {
+  const key = `NGA-${st}`;
+  if (!DISTRICT.calibration[key]) DISTRICT.calibration[key] = { ...cal, state: cal.state ?? st };
+}
 
 export const COUNTRY = new Map(GLOBAL.countries.map((c) => [c.iso3, c]));
 export const SCHOOL = new Map<string, { id: string; name: string; x: number; y: number; type: string }>(

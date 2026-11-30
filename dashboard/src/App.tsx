@@ -5,6 +5,7 @@ import { META } from "./data";
 import { Overview } from "./pages/Overview";
 import { Evidence } from "./pages/Evidence";
 import { Priority } from "./pages/Priority";
+import { Nigeria } from "./pages/Nigeria";
 import { Forecast } from "./pages/Forecast";
 import { Transition } from "./pages/Transition";
 import { Engine } from "./pages/Engine";
@@ -18,6 +19,7 @@ const NAV: { group: string; items: { id: PageId; label: string; icon: string }[]
     group: "Global intelligence", items: [
       { id: "evidence", label: "Global evidence", icon: "globe" },
       { id: "priority", label: "Priority index", icon: "target" },
+      { id: "nigeria", label: "Nigeria states", icon: "map" },
       { id: "forecast", label: "Transition forecast", icon: "trend" },
     ],
   },
@@ -40,7 +42,7 @@ function Shell() {
   const { page, go } = useStore();
   let n = 0;
   const pageEl = {
-    overview: <Overview />, evidence: <Evidence />, priority: <Priority />, forecast: <Forecast />,
+    overview: <Overview />, evidence: <Evidence />, priority: <Priority />, nigeria: <Nigeria />, forecast: <Forecast />,
     transition: <Transition />, engine: <Engine />, kits: <Kits />, impact: <Impact />, method: <Method />,
   }[page];
   return (

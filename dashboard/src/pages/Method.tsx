@@ -158,6 +158,7 @@ function Lineage() {
         { t: "basic_edu_share.csv", s: "formal education" }, { t: "gender_edu_gap.csv", s: "NER/GER by sex" },
         { t: "out_of_school_children.csv", s: "OOS by sex" }, { t: "learning_adjusted_years.csv", s: "LAYS" },
         { t: "World Bank WDI / EdStats", s: "15 indicators + metadata" },
+        { t: "Nigeria EMIS census 2024/25", s: "37 states · LGA ratios" }, { t: "UNICEF MICS-EAGLE", s: "state OOS by sex" },
       ], "plain")}
       {arrow}
       {col("Harmonise", [{ t: "Country-year panel", s: `${META.panel.countries} countries · ${META.panel.country_years.toLocaleString()} rows` }, { t: "Derived indicators", s: "gaps, GPI, log OOS, rates" }, { t: "As-of covariates", s: "no look-ahead" }], "lake")}
