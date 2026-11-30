@@ -63,6 +63,18 @@ Deterministic and mirrored in TypeScript. `tests/parity.test.ts` checks the Type
 
 need = (1 − coverage) × log₁₀(learners) × (0.5 + 0.5 × readiness); greedy circuits from the highest-need seed within a radius, up to N schools per kit; nearest-neighbour route; 3-week slots per term with the order rotating each term.
 
+## 7. Nigeria: state evidence and MOVE vs BUY
+
+| | |
+|---|---|
+| Data | 2024/25 Annual School Census (Federal Ministry of Education DNEMIS), all 37 states and 751 LGAs; UNICEF MICS-EAGLE out-of-school rates by state and sex (2021 MICS) |
+| Reconciliation | State totals equal the portal's national figures; per-level LGA tables equal the national per-level figures exactly; learners by level and sex add up to each state's total |
+| State Priority Index | Same method as §3 over 4 domains: capacity (learners per teacher and per classroom, public primary and JSS), progression (JSS learners per 100 primary), girls (change in girls' share primary to JSS; out-of-school gap), out of school (MICS rates). States with < 25% of schools reporting are shown but not ranked |
+| MOVE vs BUY | Per state and level (public primary, JSS): each LGA's teacher gap against the UBE standard of 35 learners per teacher. MOVE = min(sum of surpluses, sum of deficits); BUY = the rest. Equalisation = teachers that would move if every LGA were brought to the state's own ratio |
+| Calibration | The demo district's female transition penalty comes from the demo state's MICS lower-secondary out-of-school rates by sex (Kano: 27% girls vs 24% boys gives 4%) |
+
+**Limitations.** Census reporting is 53.7% of schools nationally and varies widely by state. The LGA level view reconciles with public schools. Same-year ratios between levels compare different cohorts and are not transition rates. MOVE is a ceiling on what redeployment could cover; real transfers face costs and limits. Some LGA ratios are extreme because of partial reporting, so best/worst lists only use LGAs with at least 1,000 learners.
+
 ## Safeguards
 
 See README. All district inputs are illustrative. Costs and footprint factors are planning assumptions, editable in the dashboard and recorded in the ledger.
