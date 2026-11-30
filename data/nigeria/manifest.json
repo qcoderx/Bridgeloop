@@ -24,7 +24,8 @@
         "The per-level LGA view reconciles with public schools (e.g. Kano JSS: 501,918 in the LGA view vs 500,874 public and 584,556 all schools). We treat it as public-school capacity.",
         "Public + private can differ from the total by up to 0.2% of learners (Kano: 615).",
         "The portal's ratios are its own; dividing learners by teachers or classrooms can differ slightly (Kano learner-classroom: portal 93.1, from counts 95.0). Counts derived from ratios are labelled *_implied.",
-        "Enrolment ratios compare learners at different levels in the same year. They are capacity signals, not cohort transition or dropout rates."
+        "Enrolment ratios compare learners at different levels in the same year. They are capacity signals, not cohort transition or dropout rates.",
+        "LGA ratios inherit the census reporting gaps: a few LGAs show extreme values (e.g. Owan East, Edo: 551 learners per public primary teacher) that likely reflect partial reporting. Best/worst LGA lists only consider LGAs with at least 1,000 learners."
       ],
       "licence": "Public government statistics; cite the Federal Ministry of Education DNEMIS."
     },
@@ -36,6 +37,24 @@
       "raw_file": "data/nigeria/raw/ng_states_geoboundaries_adm1.geojson",
       "notes": "Coordinates rounded to 3 decimals; properties reduced to state name (matching EMIS names, FCT for Abuja) and ISO 3166-2 code.",
       "licence": "CC BY 4.0 (geoBoundaries gbOpen)"
+    },
+    "mics_eagle_2023": {
+      "title": "Nigeria Education Fact Sheets 2023: Analyses for learning and equity using MICS data (MICS-EAGLE)",
+      "publisher": "UNICEF Nigeria, from the 2021 Nigeria Multiple Indicator Cluster Survey (National Bureau of Statistics / UNICEF)",
+      "url": "https://www.unicef.org/nigeria/media/9211/file/Nigeria%20Education%20Fact%20Sheets.pdf",
+      "retrieved": "2026-11-30",
+      "raw_file": "data/nigeria/raw/unicef_nigeria_mics_eagle_2023.pdf",
+      "how_collected": "scripts/build_nigeria_mics.py reads the table 'Out-of-school rate by state and socio-economic and demographic characteristics' (report page 31) with pdfplumber's table extraction, so blank cells keep their column.",
+      "processed_files": [
+        "data/nigeria/processed/mics_state.csv"
+      ],
+      "fields": "Out-of-school rate (%) for primary-age and lower-secondary-age children, total / male / female, all 37 states.",
+      "caveats": [
+        "Survey year 2021; household survey of attendance, not school records, so it covers children the census cannot see.",
+        "The report notes values were rounded down in Excel, so they can differ by about 1 point from other MICS reports.",
+        "State estimates carry sampling error that the fact sheets do not publish; small gaps between states or sexes (1-2 points) should not be over-read."
+      ],
+      "licence": "UNICEF publication; cite UNICEF Nigeria / NBS MICS 2021."
     }
   }
 }

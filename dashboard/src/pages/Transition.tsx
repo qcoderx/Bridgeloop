@@ -21,8 +21,14 @@ export function Transition() {
   const base = DISTRICT.transition.totals;
   const t = transition.totals;
   const cal = DISTRICT.calibration[calIso];
-  const calOptions = useMemo(() => Object.keys(DISTRICT.calibration).filter((i) => COUNTRY.has(i))
-    .sort((a, b) => COUNTRY.get(a)!.name.localeCompare(COUNTRY.get(b)!.name)), []);
+  // Nigerian state calibrations ("NGA-Kano") first, then countries
+  const calLabel = (i: string) => {
+    const c = DISTRICT.calibration[i];
+    return c?.state ? `${c.state} State, Nigeria` : COUNTRY.get(i)?.name ?? i;
+  };
+  const calOptions = useMemo(() => Object.keys(DISTRICT.calibration)
+    .filter((i) => COUNTRY.has(i) || DISTRICT.calibration[i]?.state)
+    .sort((a, b) => (a.startsWith("NGA-") ? 0 : 1) - (b.startsWith("NGA-") ? 0 : 1) || calLabel(a).localeCompare(calLabel(b))), []);
   const stale = cal && 2026 - cal.year > 10;
   const capAdd = Object.values(tparams.capacity_add).reduce((a, b) => a + b, 0);
 
@@ -31,7 +37,7 @@ export function Transition() {
       <PageHead eyebrow="Illustrative district" title="Transition scenario"
         actions={<>
           <Select label="Calibrate to country" value={calIso} onChange={setCalIso} style={{ maxWidth: 240 }}>
-            {calOptions.map((i) => <option key={i} value={i}>Calibrated to {COUNTRY.get(i)!.name}</option>)}
+            {calOptions.map((i) => <option key={i} value={i}>Calibrated to {calLabel(i)}</option>)}
           </Select>
           {scenarioDirty && <button className="btn" onClick={resetScenario}><Icon name="reset" size={15} />Reset scenario</button>}
         </>} />

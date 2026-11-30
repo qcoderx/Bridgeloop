@@ -76,6 +76,8 @@ export interface ForecastBundle {
 export interface Calibration {
   female_penalty: number; female_rate: number; male_rate: number; affordability_scale: number;
   income: string | null; region: string | null; source: string; year: number;
+  /** set for Nigerian state calibrations (keys like "NGA-Kano") */
+  state?: string;
 }
 
 export interface FrameworkRow {

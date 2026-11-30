@@ -314,7 +314,7 @@ Anambra,SSS,Idemili South,0.0,,,,,,0.0,GRJR80tAACR,,
 Anambra,SSS,Ihiala,0.0,,,,,,0.0,Oc0CsckdG6w,,
 Anambra,SSS,Njikoka,334.0,,23.9,,167.0,100.0,0.0,myFehhoZraL,14.0,
 Anambra,SSS,Nnewi North,0.0,,,,,,0.0,VhQ9XNIC1YF,,
-Anambra,SSS,Nnewi South,0.0,,,0.0,,83.3,0.0,Nk6Zp0MHp87,,
+Anambra,SSS,Nnewi South,0.0,,,,,83.3,0.0,Nk6Zp0MHp87,,
 Anambra,SSS,Ogbaru,0.0,,,,,,0.0,kIIc6z1MTiT,,
 Anambra,SSS,Onitsha North,0.0,,,,,,0.0,LOymDyfJtxx,,
 Anambra,SSS,Onitsha South,0.0,,,,,,0.0,RNxEQZTdN6y,,
@@ -474,8 +474,8 @@ Benue,JSS,Apa,1015.0,50.7,,,78.1,,0.0,z9HdEaKEpsg,,
 Benue,JSS,Buruku,1386.0,49.2,693.0,,30.8,50.0,4.0,YeiyHttkjGy,2.0,
 Benue,JSS,Gboko,1976.0,50.4,,,65.9,,4.0,XkAgF2SCYLI,,
 Benue,JSS,Guma,953.0,45.5,,8.3,52.9,,14.0,l1FzCRjKHOg,,115.0
-Benue,JSS,Gwer East,169.0,46.7,,0.0,6.5,,0.0,eWlGoLbfLr7,,inf
-Benue,JSS,Gwer West,34.0,67.6,1.4,0.0,3.4,16.7,0.0,cZxafI86D2Y,24.0,inf
+Benue,JSS,Gwer East,169.0,46.7,,,6.5,,0.0,eWlGoLbfLr7,,
+Benue,JSS,Gwer West,34.0,67.6,1.4,,3.4,16.7,0.0,cZxafI86D2Y,24.0,
 Benue,JSS,Katsina-Ala,1109.0,48.3,12.7,23.4,39.6,41.4,11.0,AL7eUjryxNi,87.0,47.0
 Benue,JSS,Konshisha,337.0,49.6,,,,,0.0,KUYwdQS66vH,,
 Benue,JSS,Kwande,2084.0,50.2,115.8,33.4,24.5,,18.0,raMi3uSwcqz,18.0,62.0
@@ -497,7 +497,7 @@ Benue,SSS,Apa,771.0,47.7,35.0,,28.6,13.6,3.0,z9HdEaKEpsg,22.0,
 Benue,SSS,Buruku,690.0,44.3,10.1,4.1,18.6,7.4,4.0,YeiyHttkjGy,68.0,168.0
 Benue,SSS,Gboko,2057.0,44.4,8.1,12.2,18.7,30.6,2.0,XkAgF2SCYLI,254.0,169.0
 Benue,SSS,Guma,335.0,34.9,22.3,,27.9,,0.0,l1FzCRjKHOg,15.0,
-Benue,SSS,Gwer East,2097.0,53.0,15.2,0.0,20.0,13.0,43.0,eWlGoLbfLr7,138.0,inf
+Benue,SSS,Gwer East,2097.0,53.0,15.2,,20.0,13.0,43.0,eWlGoLbfLr7,138.0,
 Benue,SSS,Gwer West,244.0,41.4,,,122.0,,0.0,cZxafI86D2Y,,
 Benue,SSS,Katsina-Ala,0.0,,,,,,0.0,AL7eUjryxNi,,
 Benue,SSS,Konshisha,1123.0,44.0,15.2,31.2,32.1,4.1,1.0,KUYwdQS66vH,74.0,36.0
@@ -528,14 +528,14 @@ Borno,Primary,Gwoza,50504.0,48.4,87.4,136.2,424.4,32.0,358.0,s0vZTopivtV,578.0,3
 Borno,Primary,Hawul,42494.0,55.0,68.6,144.5,159.8,44.6,286.0,SOwTzNzeQC5,619.0,294.0
 Borno,Primary,Jere,65759.0,52.4,81.9,208.3,229.1,67.1,205.0,oVxhljsN4G2,803.0,316.0
 Borno,Primary,Kaga,4600.0,55.5,14.8,19.0,47.4,36.5,66.0,DMpOAwpoTyo,311.0,242.0
-Borno,Primary,Kala/Balge,7084.0,50.0,30.9,0.0,308.0,23.1,97.0,AOVucxvGlXM,229.0,inf
+Borno,Primary,Kala/Balge,7084.0,50.0,30.9,,308.0,23.1,97.0,AOVucxvGlXM,229.0,
 Borno,Primary,Konduga,13264.0,59.1,61.1,73.3,96.8,33.6,28.0,Nk9ApK5fW3m,217.0,181.0
 Borno,Primary,Kukawa,4312.0,42.7,18.0,95.8,269.5,34.7,122.0,Oy4Ck6tkIqh,240.0,45.0
 Borno,Primary,Kwaya Kusar,14793.0,49.3,44.0,77.6,114.7,40.2,64.0,b0xcmTeb9Dz,336.0,191.0
 Borno,Primary,Mafa,19701.0,55.9,33.2,79.2,214.1,47.1,12.0,sZVX8SrFngT,593.0,249.0
 Borno,Primary,Magumeri,1076.0,55.1,8.6,16.8,71.7,43.2,3.0,JFc9t100xwS,125.0,64.0
 Borno,Primary,Maiduguri,88642.0,54.0,45.5,80.6,120.9,75.8,139.0,DFZEhJCgoyk,1948.0,1100.0
-Borno,Primary,Marte,4684.0,56.5,10.3,0.0,4684.0,34.9,0.0,jJVgiRuuq5V,455.0,inf
+Borno,Primary,Marte,4684.0,56.5,10.3,,4684.0,34.9,0.0,jJVgiRuuq5V,455.0,
 Borno,Primary,Mobbar,3001.0,54.6,57.7,54.2,750.3,26.9,52.0,etIBINYvvhX,52.0,55.0
 Borno,Primary,Monguno,19681.0,57.0,56.6,117.3,240.0,42.8,22.0,CkAEv8rbu8I,348.0,168.0
 Borno,Primary,Ngala,4613.0,29.0,98.1,49.4,121.4,21.3,64.0,y5JLBMBMK13,47.0,93.0
@@ -1366,7 +1366,7 @@ Kaduna,Tech/Voc,Chikun,0.0,,,,,,0.0,RzByRPx10L9,,
 Kaduna,Tech/Voc,Giwa,0.0,,,,,,0.0,pOZbc1gaTh5,,
 Kaduna,Tech/Voc,Igabi,0.0,,,,,,0.0,buCe7jA4YjI,,
 Kaduna,Tech/Voc,Ikara,0.0,,,,,,0.0,v4ePasyL51t,,
-Kaduna,Tech/Voc,Jaba,0.0,,,0.0,,60.7,0.0,VLdA5xmvCFf,,
+Kaduna,Tech/Voc,Jaba,0.0,,,,,60.7,0.0,VLdA5xmvCFf,,
 Kaduna,Tech/Voc,Jema'a,1147.0,31.5,20.1,39.6,163.9,29.8,0.0,m63hCEwC23N,57.0,29.0
 Kaduna,Tech/Voc,Kachia,0.0,,,,,,0.0,xFMIsK5LcPB,,
 Kaduna,Tech/Voc,Kaduna North,1005.0,3.9,17.6,67.0,111.7,50.9,0.0,qCEJn3OExhs,57.0,15.0
@@ -1691,7 +1691,7 @@ Katsina,SSS,Jibia,651.0,69.0,8.7,28.3,29.6,32.0,0.0,pSaHShGscYU,75.0,23.0
 Katsina,SSS,Kafur,471.0,30.4,117.8,27.7,29.4,25.0,3.0,XdDRhSFKJc1,4.0,17.0
 Katsina,SSS,Kaita,828.0,51.1,5.6,34.7,15.9,45.6,0.0,eKvmCYAz2KE,148.0,24.0
 Katsina,SSS,Kankara,1706.0,42.0,74.2,94.8,53.3,4.3,1.0,ii5UxOTIhhf,23.0,18.0
-Katsina,SSS,Kankia,516.0,47.5,,0.0,,,0.0,fEF6lFmFMwR,,inf
+Katsina,SSS,Kankia,516.0,47.5,,,,,0.0,fEF6lFmFMwR,,
 Katsina,SSS,Katsina,12890.0,58.7,16.7,52.8,92.1,40.1,14.0,vOroOLCRNX3,772.0,244.0
 Katsina,SSS,Kurfi,1691.0,41.9,62.6,23.2,30.7,7.4,2151.0,Na78DjtQkW5,27.0,73.0
 Katsina,SSS,Kusada,3291.0,46.8,64.5,47.5,78.4,9.8,25.0,SUj8G76mb6P,51.0,69.0
@@ -2186,7 +2186,7 @@ Niger,SSS,Borgu,535.0,57.9,17.3,20.6,53.5,16.1,0.0,Zr2iXI2nBIH,31.0,26.0
 Niger,SSS,Bosso,3079.0,55.2,11.5,32.8,513.2,61.0,2.0,VhiigQRTln1,268.0,94.0
 Niger,SSS,Chanchaga,2952.0,60.5,19.0,80.6,369.0,59.4,13.0,ug59RQyO4s6,155.0,37.0
 Niger,SSS,Edati,558.0,48.9,46.5,19.9,186.0,16.7,0.0,WIGCGYIhZ4j,12.0,28.0
-Niger,SSS,Gbako,0.0,,,0.0,,50.0,1.0,OVoEJP3bePx,,
+Niger,SSS,Gbako,0.0,,,,,50.0,1.0,OVoEJP3bePx,,
 Niger,SSS,Gurara,1951.0,51.1,25.0,20.8,130.1,30.8,6.0,ovwRcmfA9y1,78.0,94.0
 Niger,SSS,Katcha,208.0,27.9,18.9,6.4,34.7,9.1,0.0,XBqmAuG1iVN,11.0,32.0
 Niger,SSS,Kontagora,5282.0,53.3,18.7,47.5,165.1,57.8,4.0,GezaSTY6nH7,282.0,111.0
@@ -2419,7 +2419,7 @@ Osun,JSS,Odo Otin,758.0,48.3,31.6,9.5,21.1,29.2,9.0,EfJDn3iMRaA,24.0,80.0
 Osun,JSS,Ola-Oluwa,608.0,47.5,21.7,19.6,60.8,28.6,0.0,JHLoPuFa094,28.0,31.0
 Osun,JSS,Olorunda,3926.0,57.1,14.8,23.4,51.7,80.5,141.0,WHxYJGY1xa1,265.0,168.0
 Osun,JSS,Oriade,39.0,30.8,5.6,4.9,19.5,85.7,0.0,KVRB5lZFgf8,7.0,8.0
-Osun,JSS,Orolu,923.0,49.7,115.4,0.0,28.0,12.5,1.0,WV2VZ4SaqDN,8.0,inf
+Osun,JSS,Orolu,923.0,49.7,115.4,,28.0,12.5,1.0,WV2VZ4SaqDN,8.0,
 Osun,JSS,Osogbo,5348.0,51.1,15.9,21.5,42.4,79.5,0.0,NtoDeIJfifx,336.0,249.0
 Oyo,Primary,Afijio,52845.0,55.5,117.2,114.7,714.1,72.5,98.0,ciSH7WnJzxX,451.0,461.0
 Oyo,Primary,Akinyele,64962.0,51.6,105.3,110.2,503.6,77.3,61.0,MfADmzMw4RC,617.0,589.0
@@ -2535,7 +2535,7 @@ Oyo,Tech/Voc,Ibarapa East,0.0,,,,,,0.0,tovuJMMkdxT,,
 Oyo,Tech/Voc,Ibarapa North,0.0,,,,,,0.0,X19EfdQc4oH,,
 Oyo,Tech/Voc,Ido,0.0,,,,,,0.0,GbuxGIY5hOh,,
 Oyo,Tech/Voc,Irepo,0.0,,,,,,0.0,peJI9gxdrfl,,
-Oyo,Tech/Voc,Iseyin,0.0,,,0.0,,,0.0,TzXoelSeQiK,,
+Oyo,Tech/Voc,Iseyin,0.0,,,,,,0.0,TzXoelSeQiK,,
 Oyo,Tech/Voc,Itesiwaju,0.0,,,,,,0.0,av3PFc7Ow0Q,,
 Oyo,Tech/Voc,Iwajowa,0.0,,,,,,0.0,O9MmgxoWx9S,,
 Oyo,Tech/Voc,Kajola,0.0,,,,,,0.0,WMq8ttehxbX,,

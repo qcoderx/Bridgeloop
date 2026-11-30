@@ -220,6 +220,9 @@ def lga_frame(df: pd.DataFrame, state: str) -> pd.DataFrame:
     out["lga_id"] = out.link.str.rsplit("/", n=1).str[-1]
     out.insert(0, "state", state)
     # implied counts (the portal publishes ratios; learners / ratio gives the count)
+    # a ratio of 0 means the field was not filled in, not infinite capacity
+    for c in ("learner_teacher", "learner_classroom", "learner_toilet"):
+        out.loc[out[c] <= 0, c] = float("nan")
     out["teachers_implied"] = (out.learners / out.learner_teacher).round()
     out["classrooms_implied"] = (out.learners / out.learner_classroom).round()
     return out.drop(columns="link")

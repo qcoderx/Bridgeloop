@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from . import __version__, config, district as D, engine as E, forecast as F, impact as I, kits as K
-from . import panel as P, priority as PR, sources, transition as T
+from . import nigeria as NG, panel as P, priority as PR, sources, transition as T
 
 
 def _round(o, nd=4):
@@ -86,7 +86,16 @@ def run(reuse_forecast: bool = False) -> dict:
     cal = D.calibrate_all(panel, wb_wide)
     dist = D.build_district()
     cal_iso = config.DISTRICT["calibration_country"]
+    # Nigeria: real state and LGA evidence; the demo district is calibrated to
+    # the demo state's own survey data instead of 2009 national figures
+    ng = NG.build()
+    demo = config.NIGERIA["demo_state"]
+    if cal_iso == "NGA" and demo in ng["calibration"]:
+        cal[f"NGA-{demo}"] = ng["calibration"][demo]
+        cal_iso = f"NGA-{demo}"
     tparams = T.default_params(cal.get(cal_iso))
+    step(f"nigeria: {len(ng['states'])} states, {ng['priority']['n_ranked']} ranked, "
+         f"{len(ng['redistribution']['lgas'])} LGA-level rows, calibration {cal_iso}")
     tr = T.simulate(dist["schools"], tparams)
     eng = E.run(dist, tr)
     kp = K.plan(dist, tr)
@@ -123,6 +132,7 @@ def run(reuse_forecast: bool = False) -> dict:
         "series": country_series(panel),
     })
     f = _write("forecast.json", fc)
+    n = _write("nigeria.json", ng)
     d = _write("district.json", {
         "district": dist, "calibration": cal, "calibration_country": cal_iso, "transition_params": tparams,
         "transition": tr, "engine": eng, "kits": kp, "framework": mf, "ledger": led,
@@ -150,5 +160,6 @@ def run(reuse_forecast: bool = False) -> dict:
                    for n in eng["needs"]],
          "kits": kp["summary"], "circuits": [c["schools"] for c in kp["circuits"]]},
         default=lambda o: None))
-    step(f"wrote bundle: global {g / 1e3:.0f} kB · forecast {f / 1e3:.0f} kB · district {d / 1e3:.0f} kB · meta {m / 1e3:.0f} kB")
+    step(f"wrote bundle: global {g / 1e3:.0f} kB · forecast {f / 1e3:.0f} kB · district {d / 1e3:.0f} kB · "
+         f"nigeria {n / 1e3:.0f} kB · meta {m / 1e3:.0f} kB")
     return meta

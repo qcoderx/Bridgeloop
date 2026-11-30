@@ -110,7 +110,7 @@ PRIORITY_TIERS = [(90, "Critical"), (75, "High"), (50, "Elevated"), (0, "Watch")
 # All district-level figures are ILLUSTRATIVE (concept note §5) and must be
 # replaced with pilot data before any operational use.
 DISTRICT = {
-    "name": "Illustrative District",
+    "name": "Illustrative District (Kano State calibration)",
     "expected_completers": 1800,
     "secondary_places": 1250,
     "usable_surplus_textbooks": 3400,
@@ -164,4 +164,67 @@ FOOTPRINT = {
     "kg_co2e_per_new_textbook": 1.9,
     "kg_co2e_per_tonne_km": 0.19,
     "kg_co2e_per_new_kit": 38.0,
+}
+
+# ---------------------------------------------------------------- Nigeria (real data)
+# State and LGA evidence from the 2024/25 Annual School Census (Federal Ministry
+# of Education, DNEMIS). See data/nigeria/manifest.json for sources and caveats.
+NIGERIA_DIR = ROOT / "data" / "nigeria"
+NIGERIA = {
+    "demo_state": "Kano",
+    "min_completeness": 25.0,        # % of schools reporting; below this a state is shown but not ranked
+    "min_domains": 2,
+    "min_lga_learners": 1000,        # smaller LGA rows are too thin to quote as best/worst
+    "ube_learners_per_teacher": 35,  # UBE minimum standards, as shown on the EMIS portal
+    "ube_learners_per_classroom": 35,
+    "affordability_scale": 0.75,     # lower-middle income
+    "zones": {
+        "Benue": "North Central", "FCT": "North Central", "Kogi": "North Central", "Kwara": "North Central",
+        "Nasarawa": "North Central", "Niger": "North Central", "Plateau": "North Central",
+        "Adamawa": "North East", "Bauchi": "North East", "Borno": "North East", "Gombe": "North East",
+        "Taraba": "North East", "Yobe": "North East",
+        "Jigawa": "North West", "Kaduna": "North West", "Kano": "North West", "Katsina": "North West",
+        "Kebbi": "North West", "Sokoto": "North West", "Zamfara": "North West",
+        "Abia": "South East", "Anambra": "South East", "Ebonyi": "South East", "Enugu": "South East",
+        "Imo": "South East",
+        "Akwa Ibom": "South South", "Bayelsa": "South South", "Cross River": "South South", "Delta": "South South",
+        "Edo": "South South", "Rivers": "South South",
+        "Ekiti": "South West", "Lagos": "South West", "Ogun": "South West", "Ondo": "South West",
+        "Osun": "South West", "Oyo": "South West",
+    },
+}
+NIGERIA_PRIORITY = {
+    "capacity": {
+        "label": "Teachers & classrooms", "weight": 0.35,
+        "question": "Are public schools carrying more learners than staff and rooms allow?",
+        "indicators": {"primary_learner_teacher": +1, "jss_learner_teacher": +1,
+                       "primary_learner_classroom": +1, "jss_learner_classroom": +1},
+    },
+    "progression": {
+        "label": "Progression", "weight": 0.25,
+        "question": "Is junior secondary enrolment far below primary?",
+        "indicators": {"jss_per_100_primary": -1, "completion_lowersec": -1},
+    },
+    "equity": {
+        "label": "Girls", "weight": 0.15,
+        "question": "Are girls lost between primary and JSS?",
+        "indicators": {"female_share_change_jss": -1, "oos_gap_female_lowersec": +1},
+    },
+    "out_of_school": {
+        "label": "Out of school", "weight": 0.25,
+        "question": "How many children are outside school?",
+        "indicators": {"oos_primary": +1, "oos_lowersec": +1},
+    },
+}
+NIGERIA_LABELS = {
+    "primary_learner_teacher": "Learners per teacher, public primary",
+    "jss_learner_teacher": "Learners per teacher, public JSS",
+    "primary_learner_classroom": "Learners per classroom, public primary",
+    "jss_learner_classroom": "Learners per classroom, public JSS",
+    "jss_per_100_primary": "JSS learners per 100 primary learners",
+    "completion_lowersec": "Lower-secondary completion rate (%)",
+    "female_share_change_jss": "Change in girls' share, primary to JSS (pp)",
+    "oos_gap_female_lowersec": "Out-of-school gap, girls minus boys, lower-secondary age (pp)",
+    "oos_primary": "Out-of-school rate, primary age (%)",
+    "oos_lowersec": "Out-of-school rate, lower-secondary age (%)",
 }
